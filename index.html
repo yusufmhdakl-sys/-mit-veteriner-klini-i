@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ümit Veteriner Kliniği | Kartal, İstanbul</title>
+  <meta name="description" content="Ümit Veteriner Kliniği – Kartal, İstanbul'da profesyonel veteriner hizmetleri. Genel muayene, aşılama, cerrahi, diş bakımı ve daha fazlası." />
+  <meta name="keywords" content="veteriner, kartal, istanbul, veteriner kliniği, hayvan sağlığı, evcil hayvan" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── RESET & BASE ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #F5F0E8;
+      --primary:  #1E293B;
+      --accent:   #EADBC8;
+      --text:     #1E293B;
+      --text-muted: #64748B;
+      --glass-bg: rgba(255,255,255,0.70);
+      --glass-border: rgba(255,255,255,0.85);
+      --shadow-soft: 0 8px 32px rgba(0,0,0,0.08);
+      --shadow-med:  0 8px 32px rgba(0,0,0,0.12);
+      --radius:   16px;
+      --radius-sm: 12px;
+      --nav-h:    76px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img { display: block; max-width: 100%; }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* ─── UTILITY ──────────────────────────────────────────────── */
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.18;
+      margin-bottom: 16px;
+    }
+
+    .section-desc {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 600px;
+    }
+
+    /* ─── BUTTONS ──────────────────────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 30px;
+      border-radius: 50px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 6px 24px rgba(30,41,59,0.25);
+    }
+    .btn-primary:hover { box-shadow: 0 10px 32px rgba(30,41,59,0.35); }
+
+    .btn-ghost {
+      background: transparent;
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      color: var(--text);
+      border: 1.5px solid #1E293B;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    }
+    .btn-ghost:hover { background: rgba(30,41,59,0.06); }
+
+    .btn-wa {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(30,41,59,0.25);
+    }
+    .btn-wa:hover { box-shadow: 0 10px 28px rgba(30,41,59,0.35); }
+
+    .btn-wa-gold {
+      background: var(--accent);
+      color: var(--primary);
+      box-shadow: 0 6px 20px rgba(234,219,200,0.4);
+    }
+    .btn-wa-gold:hover { box-shadow: 0 10px 28px rgba(234,219,200,0.6); }
+
+    /* ─── NAVBAR ───────────────────────────────────────────────── */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      height: var(--nav-h);
+      background: rgba(255,255,255,0.75);
+      -webkit-backdrop-filter: blur(12px) saturate(160%);
+      backdrop-filter: blur(12px) saturate(160%);
+      border-bottom: 1px solid rgba(234,219,200,0.35);
+      box-shadow: 0 2px 24px rgba(30,41,59,0.06);
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    #navbar.scrolled {
+      background: rgba(255,255,255,0.92);
+      box-shadow: 0 4px 32px rgba(30,41,59,0.10);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-logo-icon {
+      width: 38px;
+      height: 38px;
+      background: var(--primary);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(30,41,59,0.25);
+    }
+
+    .nav-logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .nav-logo-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: 0.01em;
+    }
+
+    .nav-logo-sub {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: color 0.2s, background 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+      background: rgba(30,41,59,0.05);
+    }
+
+    .nav-wa {
+      font-size: 0.82rem !important;
+      padding: 10px 18px !important;
+      border-radius: 50px !important;
+      background: #EADBC8 !important;
+      color: #1E293B !important;
+      font-weight: 600 !important;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 14px rgba(234,219,200,0.5);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .nav-wa:hover {
+      transform: translateY(-1px);
+      background: #ddd0bc !important;
+      box-shadow: 0 6px 20px rgba(234,219,200,0.7) !important;
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 6px;
+      border: none;
+      background: none;
+    }
+    .hamburger span {
+      width: 24px;
+      height: 2.5px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: var(--nav-h);
+      left: 0; right: 0;
+      background: rgba(255,255,255,0.96);
+      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(20px);
+      padding: 20px;
+      border-bottom: 1px solid rgba(234,219,200,0.4);
+      z-index: 999;
+    }
+    .mobile-menu.open { display: flex; flex-direction: column; gap: 8px; }
+    .mobile-menu a {
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: background 0.2s, color 0.2s;
+    }
+    .mobile-menu a:hover { background: rgba(30,41,59,0.05); color: var(--primary); }
+    .mobile-menu .mobile-wa {
+      margin-top: 8px;
+      background: #EADBC8;
+      color: #1E293B !important;
+      text-align: center;
+      border-radius: 50px !important;
+    }
+    .mobile-menu .mobile-wa:hover { background: #ddd0bc !important; }
+
+    /* ─── HERO ─────────────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      padding-top: var(--nav-h);
+      background: linear-gradient(135deg, #F5F0E8 0%, #f7f3ed 50%, #faf7f3 100%);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Decorative blobs */
+    #hero::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      top: -120px; left: -180px;
+      background: radial-gradient(circle, rgba(30,41,59,0.05) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    #hero::after {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      bottom: -100px; right: -120px;
+      background: radial-gradient(circle, rgba(234,219,200,0.35) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+      padding: 60px 0;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.55);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.8);
+      border-radius: 50px;
+      padding: 7px 16px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--primary);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 12px rgba(30,41,59,0.08);
+    }
+
+    .hero-badge span { color: var(--accent); }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.12;
+      margin-bottom: 20px;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 36px;
+      line-height: 1.75;
+      max-width: 480px;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Floating info pills */
+    .hero-pills {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 40px;
+    }
+
+    .hero-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.55);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.8);
+      border-radius: 50px;
+      padding: 8px 16px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+
+    .hero-pill-icon { color: var(--accent); font-size: 1rem; }
+
+    /* Hero image */
+    .hero-image-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-img-frame {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(30,41,59,0.14), 0 4px 16px rgba(30,41,59,0.08);
+      width: 100%;
+      max-width: 500px;
+    }
+
+    .hero-img-frame img {
+      width: 100%;
+      height: 520px;
+      object-fit: cover;
+      border-radius: 24px;
+    }
+
+    /* Glass card overlay on hero image */
+    .hero-img-badge {
+      position: absolute;
+      bottom: 24px;
+      left: 24px;
+      background: rgba(255,255,255,0.65);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.85);
+      border-radius: 14px;
+      padding: 12px 18px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    .hero-img-badge p {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .hero-img-badge span {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    /* Decorative corner accent */
+    .hero-img-accent {
+      position: absolute;
+      top: -16px; right: -16px;
+      width: 100px; height: 100px;
+      background: linear-gradient(135deg, var(--accent), transparent);
+      border-radius: 50%;
+      opacity: 0.18;
+      pointer-events: none;
+    }
+
+    /* ─── ABOUT ────────────────────────────────────────────────── */
+    #hakkimizda {
+      padding: 110px 0;
+      background: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #hakkimizda::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(234,219,200,0.6), transparent);
+    }
+
+    #hakkimizda::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(234,219,200,0.6), transparent);
+    }
+
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-text-col {}
+
+    .about-body {
+      font-size: 1rem;
+      color: var(--text-muted);
+      line-height: 1.85;
+      margin-bottom: 20px;
+    }
+
+    .about-highlight {
+      background: linear-gradient(135deg, rgba(234,219,200,0.25), rgba(234,219,200,0.10));
+      border-left: 3px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-style: italic;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      color: var(--text);
+    }
+
+    .about-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .about-features li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .about-features li::before {
+      content: '✓';
+      width: 22px;
+      height: 22px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .about-img-col {
+      position: relative;
+    }
+
+    .about-img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      border-radius: 16px;
+      box-shadow: var(--shadow-med);
+    }
+
+    /* Decorative accent on about image */
+    .about-img-deco {
+      position: absolute;
+      top: -20px; left: -20px;
+      width: 80px; height: 80px;
+      border: 3px solid var(--accent);
+      border-radius: 12px;
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    .about-img-deco2 {
+      position: absolute;
+      bottom: -20px; right: -20px;
+      width: 60px; height: 60px;
+      background: var(--primary);
+      border-radius: 50%;
+      opacity: 0.12;
+      pointer-events: none;
+    }
+
+    /* ─── SERVICES ─────────────────────────────────────────────── */
+    #hizmetler {
+      padding: 110px 0;
+      background: #F5F0E8;
+      position: relative;
+    }
+
+    .services-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .services-header .section-desc {
+      margin: 0 auto;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .service-card {
+      background: rgba(255,255,255,0.70);
+      -webkit-backdrop-filter: blur(12px) saturate(150%);
+      backdrop-filter: blur(12px) saturate(150%);
+      border: 1px solid rgba(255,255,255,0.85);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-soft);
+      padding: 28px 22px;
+      transition: transform 0.28s ease, box-shadow 0.28s ease, background 0.28s ease;
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), #8fa0b5);
+      opacity: 0;
+      transition: opacity 0.28s ease;
+      border-radius: var(--radius) var(--radius) 0 0;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.12);
+      background: rgba(255,255,255,0.65);
+    }
+
+    .service-card:hover::before {
+      opacity: 1;
+    }
+
+    .service-icon {
+      font-size: 2.2rem;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .service-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .service-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ─── GALLERY ──────────────────────────────────────────────── */
+    #galeri {
+      padding: 110px 0;
+      background: #FFFFFF;
+      position: relative;
+    }
+
+    #galeri::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(234,219,200,0.6), transparent);
+    }
+
+    .gallery-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .gallery-header .section-desc {
+      margin: 0 auto;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      cursor: pointer;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      transition: transform 0.5s ease, filter 0.5s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.06);
+      filter: brightness(0.88);
+    }
+
+    .gallery-item-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(30,41,59,0.5) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      display: flex;
+      align-items: flex-end;
+      padding: 18px;
+      border-radius: var(--radius-sm);
+    }
+
+    .gallery-item:hover .gallery-item-overlay {
+      opacity: 1;
+    }
+
+    .gallery-item-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: 0.02em;
+    }
+
+    /* ─── CONTACT ──────────────────────────────────────────────── */
+    #iletisim {
+      padding: 110px 0;
+      background: #F5F0E8;
+      position: relative;
+    }
+
+    .contact-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .contact-header .section-desc {
+      margin: 0 auto;
+    }
+
+    .contact-card {
+      max-width: 640px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.70);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid rgba(255,255,255,0.85);
+      border-radius: 24px;
+      box-shadow: 0 16px 60px rgba(0,0,0,0.1), inset 0 1px 0 rgba(255,255,255,0.9);
+      padding: 48px 44px;
+      text-align: center;
+    }
+
+    .contact-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .contact-logo-sub {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 32px;
+    }
+
+    .contact-divider {
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), #8fa0b5);
+      margin: 0 auto 32px;
+      border-radius: 2px;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-bottom: 32px;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      text-align: left;
+    }
+
+    .contact-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, rgba(30,41,59,0.07), rgba(234,219,200,0.3));
+      border: 1px solid rgba(234,219,200,0.5);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .contact-detail-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+
+    .contact-detail-value {
+      font-size: 0.92rem;
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .contact-hours-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 16px;
+    }
+
+    .contact-hours-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+    }
+
+    .contact-hours-day { color: var(--text-muted); }
+    .contact-hours-time { color: var(--text); font-weight: 500; }
+
+    /* ─── FOOTER ───────────────────────────────────────────────── */
+    #footer {
+      background: #1E293B;
+      color: #fff;
+      text-align: center;
+      padding: 40px 0;
+    }
+
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      letter-spacing: 0.02em;
+    }
+
+    .footer-sub {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .footer-divider {
+      width: 50px;
+      height: 1px;
+      background: rgba(234,219,200,0.4);
+      margin: 0 auto 18px;
+    }
+
+    .footer-copy {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.45);
+    }
+
+    .footer-copy strong {
+      color: rgba(255,255,255,0.65);
+    }
+
+    /* ─── FLOATING WHATSAPP ────────────────────────────────────── */
+    #wa-float {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 2000;
+      width: 58px;
+      height: 58px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 28px rgba(37,211,102,0.5);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      animation: wa-pulse 2.4s ease-in-out infinite;
+    }
+
+    #wa-float:hover {
+      transform: scale(1.12);
+      box-shadow: 0 10px 36px rgba(37,211,102,0.65);
+      animation: none;
+    }
+
+    #wa-float svg {
+      width: 28px;
+      height: 28px;
+      fill: #fff;
+    }
+
+    @keyframes wa-pulse {
+      0%, 100% { box-shadow: 0 6px 28px rgba(37,211,102,0.5); }
+      50%       { box-shadow: 0 6px 28px rgba(37,211,102,0.5), 0 0 0 10px rgba(37,211,102,0.15); }
+    }
+
+    /* ─── SCROLL ANIMATIONS ────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ─── RESPONSIVE ───────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      :root { --nav-h: 68px; }
+
+      .nav-links, .nav-wa { display: none; }
+      .hamburger { display: flex; }
+
+      .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 40px 0 60px;
+        text-align: center;
+      }
+
+      .hero-cta { justify-content: center; }
+      .hero-pills { justify-content: center; }
+      .hero-desc { margin: 0 auto 36px; }
+
+      .hero-img-frame img { height: 340px; }
+
+      .about-inner {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .about-img-col { order: -1; }
+      .about-img { height: 300px; }
+
+      .services-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-item img { height: 220px; }
+
+      .contact-card { padding: 36px 24px; }
+
+      #iletisim, #hakkimizda, #hizmetler, #galeri { padding: 80px 0; }
+    }
+
+    @media (max-width: 480px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .hero-title { font-size: 2rem; }
+      .contact-hours-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ────────── NAVBAR ────────── -->
+  <nav id="navbar" role="navigation" aria-label="Ana Navigasyon">
+    <div class="container nav-inner">
+
+      <!-- Logo -->
+      <a href="#hero" class="nav-logo" aria-label="Ümit Veteriner Kliniği Ana Sayfa">
+        <div class="nav-logo-icon" aria-hidden="true">🐾</div>
+        <div class="nav-logo-text">
+          <span class="nav-logo-name">Ümit Veteriner Kliniği</span>
+          <span class="nav-logo-sub">Kartal · İstanbul</span>
+        </div>
+      </a>
+
+      <!-- Desktop links -->
+      <ul class="nav-links" role="list">
+        <li><a href="#hakkimizda" id="nav-link-about">Hakkımızda</a></li>
+        <li><a href="#hizmetler" id="nav-link-services">Hizmetler</a></li>
+        <li><a href="#galeri" id="nav-link-gallery">Galeri</a></li>
+        <li><a href="#iletisim" id="nav-link-contact">İletişim</a></li>
+        <li>
+          <a href="https://wa.me/905431595419" target="_blank" rel="noopener noreferrer"
+             class="nav-wa" id="nav-wa-btn" aria-label="WhatsApp ile iletişime geç">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            WhatsApp
+          </a>
+        </li>
+      </ul>
+
+      <!-- Hamburger (mobile) -->
+      <button class="hamburger" id="hamburger-btn" aria-label="Menüyü aç/kapat" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobile-menu" role="navigation" aria-label="Mobil Menü">
+    <a href="#hakkimizda" id="mob-link-about">Hakkımızda</a>
+    <a href="#hizmetler" id="mob-link-services">Hizmetler</a>
+    <a href="#galeri" id="mob-link-gallery">Galeri</a>
+    <a href="#iletisim" id="mob-link-contact">İletişim</a>
+    <a href="https://wa.me/905431595419" target="_blank" rel="noopener noreferrer"
+       class="mobile-wa" id="mob-link-wa">📱 WhatsApp ile Yazın</a>
+  </div>
+
+
+  <!-- ────────── HERO ────────── -->
+  <section id="hero" aria-label="Hoş Geldiniz">
+    <div class="container">
+      <div class="hero-inner">
+
+        <!-- Text column -->
+        <div class="hero-text">
+          <div class="hero-badge">
+            🐾 <span>Kartal · İstanbul</span> | Profesyonel Veteriner Kliniği
+          </div>
+          <h1 class="hero-title">
+            Dostunuzun Sağlığı<br>
+            <em>Bizim Önceliğimiz</em>
+          </h1>
+          <p class="hero-desc">
+            Ümit Veteriner Kliniği olarak Kartal, İstanbul'da; sevgili dostlarınızın sağlığı ve mutluluğu için modern tıbbi donanım ve deneyimli kadromuzla güvenilir veteriner hizmetleri sunuyoruz.
+          </p>
+          <div class="hero-cta">
+            <a href="https://wa.me/905431595419" target="_blank" rel="noopener noreferrer"
+               class="btn btn-primary" id="hero-cta-appointment">
+              📅 Randevu Al
+            </a>
+            <a href="#hizmetler" class="btn btn-ghost" id="hero-cta-services">
+              Hizmetlerimiz →
+            </a>
+          </div>
+          <div class="hero-pills">
+            <div class="hero-pill"><span class="hero-pill-icon">⏰</span> Pzt–Cts 10:00–20:00</div>
+            <div class="hero-pill"><span class="hero-pill-icon">🚑</span> Acil Hizmet</div>
+            <div class="hero-pill"><span class="hero-pill-icon">📍</span> Kartal, İstanbul</div>
+          </div>
+        </div>
+
+        <!-- Image column -->
+        <div class="hero-image-wrap">
+          <div class="hero-img-accent"></div>
+          <div class="hero-img-frame">
+            <img
+              src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=900&q=85&auto=format&fit=crop"
+              alt="Zarif bir kedi pencere ışığında — Ümit Veteriner Kliniği"
+              loading="eager"
+              onerror="this.src='https://images.unsplash.com/photo-1573865526739-10659fec78a5?w=900&q=85&auto=format&fit=crop'"
+            />
+            <div class="hero-img-badge">
+              <p>Ümit Veteriner Kliniği</p>
+              <span>Kartal, İstanbul</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ────────── ABOUT ────────── -->
+  <section id="hakkimizda" aria-labelledby="about-title">
+    <div class="container">
+      <div class="about-inner">
+
+        <!-- Text -->
+        <div class="about-text-col">
+          <p class="section-label">Biz Kimiz</p>
+          <h2 class="section-title" id="about-title">Sağlıkta Güven,<br>Bakımda Özen</h2>
+
+          <p class="about-body">
+            Ümit Veteriner Kliniği, Kartal'ın kalbinde, evcil hayvanlarınızın sağlığını en üst düzeyde korumak amacıyla kurulmuştur. Modern tıbbi altyapımız ve uzman kadromuzla, dostlarınız için en doğru tanı ve tedaviyi sunmayı hedefliyoruz.
+          </p>
+
+          <div class="about-highlight">
+            "Her hayvan özeldir — biz de her birini ayrı bir özenle değerlendiriyoruz."
+          </div>
+
+          <p class="about-body">
+            Kliniğimizde genel sağlık muayenesinden karmaşık cerrahi operasyonlara, diş bakımından dijital görüntülemeye kadar geniş bir hizmet yelpazesi sunulmaktadır. Evcil hayvanınızın her ihtiyacında güvenilir partneriniz olmaktan gurur duyuyoruz.
+          </p>
+
+          <ul class="about-features" aria-label="Kliniğimizin Özellikleri">
+            <li>Modern tıbbi cihazlar ve steril operasyon ortamı</li>
+            <li>Deneyimli ve sertifikalı veteriner kadrosu</li>
+            <li>Bireysel hasta takibi ve kapsamlı kayıt sistemi</li>
+            <li>Acil durumlarda hızlı ve etkili müdahale</li>
+            <li>Şeffaf fiyatlandırma ve danışmanlık hizmeti</li>
+          </ul>
+        </div>
+
+        <!-- Image -->
+        <div class="about-img-col">
+          <div class="about-img-deco" aria-hidden="true"></div>
+          <div class="about-img-deco2" aria-hidden="true"></div>
+          <img
+            class="about-img"
+            src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=700&q=85&auto=format&fit=crop"
+            alt="Stüdyoda zarif köpek portresi — Ümit Veteriner Kliniği"
+            loading="lazy"
+            onerror="this.src='https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?w=700&q=85&auto=format&fit=crop'"
+          />
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ────────── SERVICES ────────── -->
+  <section id="hizmetler" aria-labelledby="services-title">
+    <div class="container">
+      <div class="services-header reveal">
+        <p class="section-label">Ne Sunuyoruz</p>
+        <h2 class="section-title" id="services-title">Hizmetlerimiz</h2>
+        <p class="section-desc">
+          Evcil dostlarınızın sağlığı için kapsamlı veteriner hizmetleri — önleyici bakımdan ileri cerrahi uygulamalarına kadar.
+        </p>
+      </div>
+
+      <div class="services-grid" role="list">
+
+        <article class="service-card reveal reveal-delay-1" role="listitem">
+          <span class="service-icon" aria-hidden="true">🩺</span>
+          <h3 class="service-name">Genel Muayene &amp; Teşhis</h3>
+          <p class="service-desc">Kapsamlı fiziksel muayene ve güncel tanı yöntemleriyle doğru teşhis</p>
+        </article>
+
+        <article class="service-card reveal reveal-delay-2" role="listitem">
+          <span class="service-icon" aria-hidden="true">💉</span>
+          <h3 class="service-name">Aşılama &amp; Koruyucu Sağlık</h3>
+          <p class="service-desc">Zorunlu ve isteğe bağlı aşılamalar, parazit önleme programları</p>
+        </article>
+
+        <article class="service-card reveal reveal-delay-3" role="listitem">
+          <span class="service-icon" aria-hidden="true">✂️</span>
+          <h3 class="service-name">Cerrahi Operasyonlar</h3>
+          <p class="service-desc">Steril ortamda gerçekleştirilen güvenli ve profesyonel cerrahi müdahaleler</p>
+        </article>
+
+        <article class="service-card reveal reveal-delay-4" role="listitem">
+          <span class="service-icon" aria-hidden="true">🦷</span>
+          <h3 class="service-name">Diş Temizliği &amp; Bakımı</h3>
+          <p class="service-desc">Profesyonel diş taşı temizliği ve kapsamlı oral hijyen hizmetleri</p>
+        </article>
+
+        <article class="service-card reveal reveal-delay-1" role="listitem">
+          <span class="service-icon" aria-hidden="true">📡</span>
+          <h3 class="service-name">Ultrason &amp; Röntgen</h3>
+          <p class="service-desc">Dijital görüntüleme teknolojileriyle detaylı iç organ ve iskelet incelemesi</p>
+        </article>
+
+        <article class="service-card reveal reveal-delay-2" role="listitem">
+          <span class="service-icon" aria-hidden="true">✂️</span>
+          <h3 class="service-name">Pet Kuaförü &amp; Tıraş</h3>
+          <p class="service-desc">Irka özel profesyonel grooming ve estetik tıraş hizmetleri</p>
+        </article>
+
+        <article class="service-card reveal reveal-delay-3" role="listitem">
+          <span class="service-icon" aria-hidden="true">🛍️</span>
+          <h3 class="service-name">Mama &amp; Aksesuar Satışı</h3>
+          <p class="service-desc">Veteriner hekim tavsiyesiyle özenle seçilmiş premium pet ürünleri</p>
+        </article>
+
+        <article class="service-card reveal reveal-delay-4" role="listitem">
+          <span class="service-icon" aria-hidden="true">🚑</span>
+          <h3 class="service-name">Acil Veteriner Hizmeti</h3>
+          <p class="service-desc">Beklenmedik durumlarda hızlı müdahale ve acil tedavi desteği</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ────────── GALLERY ────────── -->
+  <section id="galeri" aria-labelledby="gallery-title">
+    <div class="container">
+      <div class="gallery-header reveal">
+        <p class="section-label">Dostlarımız</p>
+        <h2 class="section-title" id="gallery-title">Galerimiz</h2>
+        <p class="section-desc">
+          Kliniğimizde sevgiyle bakılan ve sağlığına kavuşan sevimli dostlarımız.
+        </p>
+      </div>
+
+      <div class="gallery-grid" role="list">
+
+        <div class="gallery-item reveal reveal-delay-1" role="listitem">
+          <img
+            src="https://images.unsplash.com/photo-1552053831-71594a27632d?w=700&q=85&auto=format&fit=crop"
+            alt="Sevimli köpek portresi — Ümit Veteriner Kliniği galeri"
+            loading="lazy"
+            onerror="this.src='https://images.unsplash.com/photo-1534361960057-19f4434a5d5d?w=700&q=85&auto=format&fit=crop'"
+          />
+          <div class="gallery-item-overlay">
+            <span class="gallery-item-label">Köpek Portresi</span>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal reveal-delay-2" role="listitem">
+          <img
+            src="https://images.unsplash.com/photo-1533743983669-94fa5c4338ec?w=700&q=85&auto=format&fit=crop"
+            alt="Yavru kedi — Ümit Veteriner Kliniği galeri"
+            loading="lazy"
+            onerror="this.src='https://images.unsplash.com/photo-1592194996308-7b43878e84a6?w=700&q=85&auto=format&fit=crop'"
+          />
+          <div class="gallery-item-overlay">
+            <span class="gallery-item-label">Yavru Kedi</span>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal reveal-delay-3" role="listitem">
+          <img
+            src="https://images.unsplash.com/photo-1601979031925-424e53b6caaa?w=700&q=85&auto=format&fit=crop"
+            alt="Golden Retriever yavrusu — Ümit Veteriner Kliniği galeri"
+            loading="lazy"
+            onerror="this.src='https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=700&q=85&auto=format&fit=crop'"
+          />
+          <div class="gallery-item-overlay">
+            <span class="gallery-item-label">Golden Retriever</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ────────── CONTACT ────────── -->
+  <section id="iletisim" aria-labelledby="contact-title">
+    <div class="container">
+      <div class="contact-header reveal">
+        <p class="section-label">Bize Ulaşın</p>
+        <h2 class="section-title" id="contact-title">İletişim</h2>
+        <p class="section-desc">
+          Sorularınız veya randevu talepleriniz için bize istediğiniz zaman ulaşabilirsiniz.
+        </p>
+      </div>
+
+      <div class="contact-card reveal">
+
+        <div class="contact-logo">Ümit Veteriner Kliniği</div>
+        <div class="contact-logo-sub">Kartal · İstanbul</div>
+        <div class="contact-divider" aria-hidden="true"></div>
+
+        <div class="contact-info">
+
+          <!-- Address -->
+          <div class="contact-row">
+            <div class="contact-icon" aria-hidden="true">📍</div>
+            <div>
+              <div class="contact-detail-label">Adres</div>
+              <div class="contact-detail-value">
+                Uğur Mumcu Mahallesi Şeyh Şamil Caddesi<br>
+                No: 13/CAC, 34882 Kartal / İstanbul
+              </div>
+            </div>
+          </div>
+
+          <!-- Phone -->
+          <div class="contact-row">
+            <div class="contact-icon" aria-hidden="true">📞</div>
+            <div>
+              <div class="contact-detail-label">Telefon</div>
+              <div class="contact-detail-value">
+                <a href="tel:+905431595419" id="contact-phone-link" style="color:var(--primary); font-weight:600;">
+                  0543 159 54 19
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hours -->
+          <div class="contact-row">
+            <div class="contact-icon" aria-hidden="true">⏰</div>
+            <div style="width:100%;">
+              <div class="contact-detail-label">Çalışma Saatleri</div>
+              <div class="contact-detail-value">
+                <div class="contact-hours-grid">
+                  <div class="contact-hours-row">
+                    <span class="contact-hours-day">Pazartesi – Cumartesi</span>
+                    <span class="contact-hours-time">10:00 – 20:00</span>
+                  </div>
+                  <div class="contact-hours-row">
+                    <span class="contact-hours-day">Pazar</span>
+                    <span class="contact-hours-time">12:00 – 18:00</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- WhatsApp CTA -->
+        <a href="https://wa.me/905431595419" target="_blank" rel="noopener noreferrer"
+           class="btn btn-wa" id="contact-wa-btn" style="width:100%; justify-content:center; font-size:0.95rem;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          WhatsApp ile Randevu Al
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ────────── FOOTER ────────── -->
+  <footer id="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-logo">🐾 Ümit Veteriner Kliniği</div>
+      <div class="footer-sub">Kartal · İstanbul</div>
+      <div class="footer-divider" aria-hidden="true"></div>
+      <p class="footer-copy">
+        &copy; 2025 <strong>Ümit Veteriner Kliniği</strong>. Tüm hakları saklıdır.
+      </p>
+    </div>
+  </footer>
+
+
+  <!-- ────────── FLOATING WHATSAPP ────────── -->
+  <a href="https://wa.me/905431595419" target="_blank" rel="noopener noreferrer"
+     id="wa-float" aria-label="WhatsApp ile iletişime geç">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
+
+
+  <!-- ────────── JAVASCRIPT ────────── -->
+  <script>
+    // ── Navbar scroll state ──────────────────────────────────────
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    // ── Mobile menu toggle ────────────────────────────────────────
+    const hamburgerBtn = document.getElementById('hamburger-btn');
+    const mobileMenu   = document.getElementById('mobile-menu');
+
+    hamburgerBtn.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+      hamburgerBtn.classList.toggle('open', isOpen);
+      hamburgerBtn.setAttribute('aria-expanded', isOpen.toString());
+    });
+
+    // Close mobile menu when a link is clicked
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        hamburgerBtn.classList.remove('open');
+        hamburgerBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // ── Scroll reveal ─────────────────────────────────────────────
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    // ── Active nav link on scroll ─────────────────────────────────
+    const sections = document.querySelectorAll('section[id]');
+    const navLinksAll = document.querySelectorAll('.nav-links a');
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinksAll.forEach(a => {
+            a.style.color = a.getAttribute('href') === `#${id}`
+              ? 'var(--primary)'
+              : '';
+          });
+        }
+      });
+    }, { threshold: 0.45 });
+
+    sections.forEach(s => sectionObserver.observe(s));
+  </script>
+</body>
+</html>
